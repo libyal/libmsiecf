@@ -20,6 +20,7 @@ MSVSCPP_FILES = \
 	msiecf_test_error/msiecf_test_error.vcproj \
 	msiecf_test_file/msiecf_test_file.vcproj \
 	msiecf_test_file_header/msiecf_test_file_header.vcproj \
+	msiecf_test_hash/msiecf_test_hash.vcproj \
 	msiecf_test_hash_table/msiecf_test_hash_table.vcproj \
 	msiecf_test_io_handle/msiecf_test_io_handle.vcproj \
 	msiecf_test_item/msiecf_test_item.vcproj \

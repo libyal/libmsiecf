@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <narrow_string.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -34,6 +35,485 @@
 #include "msiecf_test_unused.h"
 
 #include "../libmsiecf/libmsiecf_property_type.h"
+
+#if defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT )
+
+#if defined( HAVE_DEBUG_OUTPUT )
+
+extern libmsiecf_property_type_t libmsiecf_visited_url_properties[];
+
+/* Tests the libmsiecf_property_types_get_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int msiecf_test_property_types_get_identifier(
+     void )
+{
+	const char *string = NULL;
+	int result         = 0;
+
+	/* Test regular cases
+	 */
+	string = libmsiecf_property_types_get_identifier(
+	          libmsiecf_visited_url_properties,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_identifier(
+	          libmsiecf_visited_url_properties,
+	          0x0015,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_identifier(
+	          libmsiecf_visited_url_properties,
+	          0x0016,
+	          0x001f );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_identifier(
+	          libmsiecf_visited_url_properties,
+	          0x1234,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "_UNKNOWN_",
+	          10 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
+/* Tests the libmsiecf_property_type_get_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int msiecf_test_property_type_get_identifier(
+     void )
+{
+	const char *string             = NULL;
+	const uint8_t class_identifier = 0x20;
+	int result                     = 0;
+
+	/* Test regular cases
+	 */
+	string = libmsiecf_property_type_get_identifier(
+	          NULL,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_identifier(
+	          NULL,
+	          0x0015,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_identifier(
+	          NULL,
+	          0x0016,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_identifier(
+	          NULL,
+	          0x0016,
+	          0x001f );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "",
+	          1 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_identifier(
+	          NULL,
+	          0x1234,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "_UNKNOWN_",
+	          10 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_identifier(
+	          &class_identifier,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "_UNKNOWN_",
+	          10 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
+/* Tests the libmsiecf_property_types_get_description function
+ * Returns 1 if successful or 0 if not
+ */
+int msiecf_test_property_types_get_description(
+     void )
+{
+	const char *string = NULL;
+	int result         = 0;
+
+	/* Test regular cases
+	 */
+	string = libmsiecf_property_types_get_description(
+	          libmsiecf_visited_url_properties,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Page title",
+	          11 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_description(
+	          libmsiecf_visited_url_properties,
+	          0x0015,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Favicon URI",
+	          12 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_description(
+	          libmsiecf_visited_url_properties,
+	          0x0016,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "File URI",
+	          9 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_types_get_description(
+	          libmsiecf_visited_url_properties,
+	          0x1234,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Unknown",
+	          8 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
+/* Tests the libmsiecf_property_type_get_description function
+ * Returns 1 if successful or 0 if not
+ */
+int msiecf_test_property_type_get_description(
+     void )
+{
+	const char *string             = NULL;
+	const uint8_t class_identifier = 0x20;
+	int result                     = 0;
+
+	/* Test regular cases
+	 */
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Page title",
+	          11 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x0015,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Favicon URI",
+	          12 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x0016,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "File URI",
+	          9 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x0016,
+	          0x001f );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "File URI",
+	          9 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x1234,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Unknown",
+	          8 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          NULL,
+	          0x0010,
+	          0x101f );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Unknown",
+	          8 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string = libmsiecf_property_type_get_description(
+	          &class_identifier,
+	          0x0010,
+	          0x001e );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "string",
+	 string );
+
+	result = narrow_string_compare(
+	          string,
+	          "Unknown",
+	          8 );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+#endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
 
 /* The main program
  */
@@ -52,9 +532,25 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT )
 
-	/* TODO: add tests for libmsiecf_property_type_get_identifier */
+#if defined( HAVE_DEBUG_OUTPUT )
 
-	/* TODO: add tests for libmsiecf_property_type_get_description */
+	MSIECF_TEST_RUN(
+	 "libmsiecf_property_types_get_identifier",
+	 msiecf_test_property_types_get_identifier );
+
+	MSIECF_TEST_RUN(
+	 "libmsiecf_property_type_get_identifier",
+	 msiecf_test_property_type_get_identifier );
+
+	MSIECF_TEST_RUN(
+	 "libmsiecf_property_types_get_description",
+	 msiecf_test_property_types_get_description );
+
+	MSIECF_TEST_RUN(
+	 "libmsiecf_property_type_get_description",
+	 msiecf_test_property_type_get_description );
+
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
 
@@ -62,11 +558,12 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT )
 
-/* TODO: add tests
+#if defined( HAVE_DEBUG_OUTPUT )
+
 on_error:
 	return( EXIT_FAILURE );
-*/
+
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
 }
-

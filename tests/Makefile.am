@@ -42,6 +42,7 @@ check_PROGRAMS = \
 	msiecf_test_error \
 	msiecf_test_file \
 	msiecf_test_file_header \
+	msiecf_test_hash \
 	msiecf_test_hash_table \
 	msiecf_test_io_handle \
 	msiecf_test_item \
@@ -173,6 +174,18 @@ msiecf_test_file_header_LDADD = \
 	../libmsiecf/libmsiecf.la \
 	@LIBCERROR_LIBADD@
 
+msiecf_test_hash_SOURCES = \
+	msiecf_test_hash.c \
+	msiecf_test_libcerror.h \
+	msiecf_test_libmsiecf.h \
+	msiecf_test_macros.h \
+	msiecf_test_memory.c msiecf_test_memory.h \
+	msiecf_test_unused.h
+
+msiecf_test_hash_LDADD = \
+	../libmsiecf/libmsiecf.la \
+	@LIBCERROR_LIBADD@
+
 msiecf_test_hash_table_SOURCES = \
 	msiecf_test_functions.c msiecf_test_functions.h \
 	msiecf_test_hash_table.c \
@@ -209,7 +222,9 @@ msiecf_test_io_handle_LDADD = \
 	@LIBCERROR_LIBADD@
 
 msiecf_test_item_SOURCES = \
+	msiecf_test_functions.c msiecf_test_functions.h \
 	msiecf_test_item.c \
+	msiecf_test_libbfio.h \
 	msiecf_test_libcerror.h \
 	msiecf_test_libmsiecf.h \
 	msiecf_test_macros.h \
@@ -217,6 +232,14 @@ msiecf_test_item_SOURCES = \
 	msiecf_test_unused.h
 
 msiecf_test_item_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libmsiecf/libmsiecf.la \
 	@LIBCERROR_LIBADD@
 

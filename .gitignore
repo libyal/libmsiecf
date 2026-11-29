@@ -145,6 +145,7 @@ stamp-h[1-9]
 /tests/msiecf_test_error
 /tests/msiecf_test_file
 /tests/msiecf_test_file_header
+/tests/msiecf_test_hash
 /tests/msiecf_test_hash_table
 /tests/msiecf_test_io_handle
 /tests/msiecf_test_item
