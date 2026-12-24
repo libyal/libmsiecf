@@ -412,6 +412,89 @@ int msiecf_test_redirected_values_read_data(
 	libcerror_error_free(
 	 &error );
 
+	/* Test data error cases (bad signature, unterminated location)
+	 */
+	result = libmsiecf_redirected_values_free(
+	          &redirected_values,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libmsiecf_redirected_values_initialize(
+	          &redirected_values,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	msiecf_test_redirected_values_data1[ 0 ] = 'X';
+
+	result = libmsiecf_redirected_values_read_data(
+	          redirected_values,
+	          msiecf_test_redirected_values_data1,
+	          128,
+	          LIBMSIECF_CODEPAGE_WINDOWS_1252,
+	          0,
+	          &error );
+
+	msiecf_test_redirected_values_data1[ 0 ] = 'R';
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Unterminated location (non-partial fails, partial succeeds)
+	 */
+	result = libmsiecf_redirected_values_read_data(
+	          redirected_values,
+	          msiecf_test_redirected_values_data1,
+	          32,
+	          LIBMSIECF_CODEPAGE_WINDOWS_1252,
+	          0,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_redirected_values_read_data(
+	          redirected_values,
+	          msiecf_test_redirected_values_data1,
+	          32,
+	          LIBMSIECF_CODEPAGE_WINDOWS_1252,
+	          LIBMSIECF_ITEM_FLAG_PARTIAL,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Clean up
 	 */
 	result = libmsiecf_redirected_values_free(
@@ -583,6 +666,62 @@ int msiecf_test_redirected_values_read_file_io_handle(
 
 	libcerror_error_free(
 	 &error );
+
+	result = libmsiecf_redirected_values_read_file_io_handle(
+	          redirected_values,
+	          file_io_handle,
+	          0,
+	          0,
+	          LIBMSIECF_CODEPAGE_WINDOWS_1252,
+	          0,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_MSIECF_TEST_MEMORY )
+
+	/* Test libmsiecf_redirected_values_read_file_io_handle with malloc failing
+	 */
+	msiecf_test_malloc_attempts_before_fail = 0;
+
+	result = libmsiecf_redirected_values_read_file_io_handle(
+	          redirected_values,
+	          file_io_handle,
+	          0,
+	          128,
+	          LIBMSIECF_CODEPAGE_WINDOWS_1252,
+	          0,
+	          &error );
+
+	if( msiecf_test_malloc_attempts_before_fail != -1 )
+	{
+		msiecf_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		MSIECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		MSIECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_MSIECF_TEST_MEMORY ) */
 
 	/* Clean up file IO handle
 	 */

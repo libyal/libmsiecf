@@ -98,7 +98,12 @@ int libmsiecf_url_values_initialize(
 		 "%s: unable to clear URL values.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *url_values );
+
+		*url_values = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -939,7 +944,8 @@ int libmsiecf_url_values_read_data(
 				 function,
 				 value_32bit );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( ( data[ location_offset + value_size - 1 ] != 0 )
 			 && ( ( item_flags & LIBMSIECF_ITEM_FLAG_PARTIAL ) == 0 ) )
 			{
@@ -1267,7 +1273,8 @@ int libmsiecf_url_values_read_data(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( ( data[ filename_offset + value_size - 1 ] != 0 )
 			 && ( ( item_flags & LIBMSIECF_ITEM_FLAG_PARTIAL ) == 0 ) )
 			{
@@ -1455,7 +1462,7 @@ int libmsiecf_url_values_read_data(
 					while( value_16bit > 0 );
 				}
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 		}
 	}
 #if defined( HAVE_DEBUG_OUTPUT )
@@ -1471,7 +1478,7 @@ int libmsiecf_url_values_read_data(
 		switch( url_values->type )
 		{
 			case LIBMSIECF_URL_ITEM_TYPE_COOKIE:
-				if ( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_COOKIE ) == 0 )
+				if( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_COOKIE ) == 0 )
 				{
 					libcnotify_printf(
 					 "%s: detected type cookie but corresponding cache entry flag (COOKIE_CACHE_ENTRY) is not set.\n",
@@ -1480,7 +1487,7 @@ int libmsiecf_url_values_read_data(
 				break;
 
 			case LIBMSIECF_URL_ITEM_TYPE_HISTORY:
-				if ( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY ) == 0 )
+				if( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY ) == 0 )
 				{
 					libcnotify_printf(
 					 "%s: detected type history but corresponding cache entry flag (URLHISTORY_CACHE_ENTRY) is not set.\n",
@@ -1490,7 +1497,7 @@ int libmsiecf_url_values_read_data(
 
 			case LIBMSIECF_URL_ITEM_TYPE_HISTORY_DAILY:
 			case LIBMSIECF_URL_ITEM_TYPE_HISTORY_WEEKLY:
-				if ( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY ) == 0 )
+				if( ( cache_entry_flags & LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY ) == 0 )
 				{
 					libcnotify_printf(
 					 "%s: detected type history periodic but corresponding cache entry flag (URLHISTORY_CACHE_ENTRY) is not set.\n",
@@ -1504,7 +1511,8 @@ int libmsiecf_url_values_read_data(
 	return( 1 );
 
 on_error:
-/* TODO clean up */
+	/* TODO clean up
+	 */
 	return( -1 );
 }
 

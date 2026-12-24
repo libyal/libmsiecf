@@ -92,7 +92,12 @@ int libmsiecf_redirected_values_initialize(
 		 "%s: unable to clear redirected values.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *redirected_values );
+
+		*redirected_values = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -279,7 +284,8 @@ int libmsiecf_redirected_values_read_data(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO remove need for libfvalue */
+	/* TODO remove need for libfvalue
+	 */
 	if( libfvalue_value_type_initialize(
 	     &( redirected_values->location ),
 	     LIBFVALUE_VALUE_TYPE_STRING_BYTE_STREAM,
@@ -388,7 +394,7 @@ on_error:
 		 &( redirected_values->location ),
 		 NULL );
 	}
-	return( 1 );
+	return( -1 );
 }
 
 /* Reads the redirected values from a REDR record

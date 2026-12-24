@@ -207,6 +207,15 @@ void msiecftools_getopt_wrapped_fprint(
 	{
 		return;
 	}
+	if( maximum_line_length <= 0 )
+	{
+		return;
+	}
+	if( ( start_line_index < 0 )
+	 || ( start_line_index >= maximum_line_length ) )
+	{
+		return;
+	}
 	if( text == NULL )
 	{
 		return;
@@ -239,6 +248,10 @@ void msiecftools_getopt_wrapped_fprint(
 			next_word_offset++;
 
 			word_offset = next_word_offset;
+		}
+		if( word_offset <= line_offset )
+		{
+			break;
 		}
 		line_length = word_offset - line_offset;
 
@@ -280,7 +293,7 @@ void msiecftools_getopt_usage_fprint(
       const msiecftools_option_t *options,
       int number_of_options )
 {
-	const msiecftools_option_t *option   = NULL;
+	const msiecftools_option_t *option = NULL;
 	size_t description_length          = 0;
 	size_t largest_string_length       = 0;
 	size_t line_length                 = 0;
@@ -524,8 +537,8 @@ int msiecftools_getopt_get_options_string(
      size_t options_string_size )
 {
 	const msiecftools_option_t *option = NULL;
-	size_t options_string_index      = 0;
-	int option_index                 = 0;
+	size_t options_string_index        = 0;
+	int option_index                   = 0;
 
 	if( options == NULL )
 	{

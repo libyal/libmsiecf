@@ -99,7 +99,12 @@ int libmsiecf_io_handle_initialize(
 		 "%s: unable to clear file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *io_handle );
+
+		*io_handle = NULL;
+
+		return( -1 );
 	}
 	( *io_handle )->block_size     = LIBMSIECF_DEFAULT_BLOCK_SIZE;
 	( *io_handle )->ascii_codepage = LIBMSIECF_CODEPAGE_WINDOWS_1252;
@@ -343,11 +348,11 @@ int libmsiecf_io_handle_read_record_scan(
 		}
 #endif
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      (uint8_t *) &record_header,
-			      sizeof( msiecf_record_header_t ),
-			      file_offset,
-			      error );
+		              file_io_handle,
+		              (uint8_t *) &record_header,
+		              sizeof( msiecf_record_header_t ),
+		              file_offset,
+		              error );
 
 		if( read_count != (ssize_t) sizeof( msiecf_record_header_t ) )
 		{
@@ -442,7 +447,7 @@ int libmsiecf_io_handle_read_record_scan(
 			record_type = "LEAK";
 #endif
 		}
-#ifdef INVALIDDATARESET
+#if defined( INVALIDDATARESET )
 		else if( ( record_header.signature[ 0 ] == 0x0d )
 		      && ( record_header.signature[ 1 ] == 0xf0 )
 		      && ( record_header.signature[ 2 ] == 0xad )
@@ -568,12 +573,12 @@ int libmsiecf_io_handle_read_record_scan(
 			record_size = number_of_blocks * io_handle->block_size;
 
 			result = libcdata_range_list_get_range_at_offset(
-				  unallocated_block_list,
-				  (uint64_t) file_offset,
-				  &range_offset,
-				  &range_size,
-				  &value,
-				  error );
+			          unallocated_block_list,
+			          (uint64_t) file_offset,
+			          &range_offset,
+			          &range_size,
+			          &value,
+			          error );
 
 			if( result == -1 )
 			{
@@ -778,7 +783,7 @@ on_error:
 	{
 		libmsiecf_item_descriptor_free(
 		 &item_descriptor,
-	 	 NULL );
+		 NULL );
 	}
 	return( -1 );
 }

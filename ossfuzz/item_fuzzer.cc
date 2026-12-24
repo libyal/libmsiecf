@@ -50,17 +50,17 @@ int libmsiecf_file_open_file_io_handle(
 void fuzzing_fuzz_item(
       libmsiecf_item_t *item )
 {
-	uint8_t data[8 * 1024]          = {};
-	uint16_t utf16_string[4 * 1024] = {};
-	char string[8 * 1024]           = {};
-	size64_t size                   = 0;
-	size_t value_size               = 0;
-	off64_t offset                  = 0;
-	uint8_t item_flags              = 0;
-	uint8_t item_type               = 0;
-	uint8_t value8                  = 0;
-	uint32_t value32                = 0;
-	uint64_t value64                = 0;
+	uint8_t data[ 8 * 1024 ]          = {};
+	uint16_t utf16_string[ 4 * 1024 ] = {};
+	char string[ 8 * 1024 ]           = {};
+	size64_t size                     = 0;
+	size_t value_size                 = 0;
+	off64_t offset                    = 0;
+	uint8_t item_flags                = 0;
+	uint8_t item_type                 = 0;
+	uint8_t value8                    = 0;
+	uint32_t value32                  = 0;
+	uint64_t value64                  = 0;
 
 	libmsiecf_item_get_type(
 	 item,
@@ -578,7 +578,7 @@ int fuzzing_supported_codepage(
 {
 	/* The values accepted by libmsiecf_file_set_ascii_codepage
 	 */
-	int codepages[15] = {
+	int codepages[ 15 ] = {
 		LIBMSIECF_CODEPAGE_ASCII,
 		LIBMSIECF_CODEPAGE_WINDOWS_874,
 		LIBMSIECF_CODEPAGE_WINDOWS_932,
@@ -597,9 +597,9 @@ int fuzzing_supported_codepage(
 
 	if( size == 0 )
 	{
-		return( codepages[0] );
+		return( codepages[ 0 ] );
 	}
-	return( codepages[data[0] % 15] );
+	return( codepages[ data[ 0 ] % 15 ] );
 }
 
 int LLVMFuzzerTestOneInput(

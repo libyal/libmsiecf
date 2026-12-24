@@ -26,8 +26,8 @@
 #include <types.h>
 
 #include "libmsiecf_extern.h"
-#include "libmsiecf_item_descriptor.h"
 #include "libmsiecf_io_handle.h"
+#include "libmsiecf_item_descriptor.h"
 #include "libmsiecf_libbfio.h"
 #include "libmsiecf_libcerror.h"
 #include "libmsiecf_libcthreads.h"
@@ -42,11 +42,11 @@ struct libmsiecf_internal_item
 {
 	/* The item descriptor
 	 */
-        libmsiecf_item_descriptor_t *item_descriptor;
+	libmsiecf_item_descriptor_t *item_descriptor;
 
 	/* The item value
 	 */
-        intptr_t *value;
+	intptr_t *value;
 
 	/* The item free value function
 	 */

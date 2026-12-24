@@ -289,9 +289,9 @@ int main( int argc, char * const argv[] )
 	if( option_export_mode != NULL )
 	{
 		result = export_handle_set_export_mode(
-			  msiecfexport_export_handle,
-			  option_export_mode,
-			  &error );
+		          msiecfexport_export_handle,
+		          option_export_mode,
+		          &error );
 
 		if( result == -1 )
 		{

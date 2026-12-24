@@ -71,16 +71,16 @@ const char *libmsiecf_property_types_get_identifier(
 /* Retrieves a string containing the property type identifier
  */
 const char *libmsiecf_property_type_get_identifier(
-	     const uint8_t *class_identifier,
-	     uint32_t entry_type,
-	     uint32_t value_type )
+             const uint8_t *class_identifier,
+             uint32_t entry_type,
+             uint32_t value_type )
 {
 	if( class_identifier == NULL )
 	{
 		return( libmsiecf_property_types_get_identifier(
-			 libmsiecf_visited_url_properties,
-			 entry_type,
-			 value_type ) );
+		         libmsiecf_visited_url_properties,
+		         entry_type,
+		         value_type ) );
 	}
 	return( "_UNKNOWN_" );
 }
@@ -125,12 +125,12 @@ const char *libmsiecf_property_type_get_description(
 	if( class_identifier == NULL )
 	{
 		return( libmsiecf_property_types_get_description(
-			 libmsiecf_visited_url_properties,
-			 entry_type,
-			 value_type ) );
+		         libmsiecf_visited_url_properties,
+		         entry_type,
+		         value_type ) );
 	}
 	return( "Unknown" );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

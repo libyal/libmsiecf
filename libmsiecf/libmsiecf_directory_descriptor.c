@@ -88,7 +88,12 @@ int libmsiecf_directory_descriptor_initialize(
 		 "%s: unable to clear directory descriptor.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *directory_descriptor );
+
+		*directory_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

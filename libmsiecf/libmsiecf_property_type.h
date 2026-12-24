@@ -72,7 +72,7 @@ const char *libmsiecf_property_type_get_description(
              uint32_t entry_type,
              uint32_t value_type );
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( __cplusplus )
 }

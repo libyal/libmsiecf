@@ -1,6 +1,6 @@
 # Tests library functions and types.
 
-$LibraryTests = "allocation_table cache_directory_table directory_descriptor error file_header hash_table io_handle item item_descriptor leak_values notify property_type redirected_values url_values"
+$LibraryTests = "allocation_table cache_directory_table directory_descriptor error file_header hash hash_table io_handle item item_descriptor leak leak_values notify property_type redirected redirected_values url url_values"
 $LibraryTestsWithInput = "file support"
 $OptionSets = "" -split " "
 

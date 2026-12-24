@@ -558,8 +558,120 @@ int msiecf_test_cache_directory_table_read_file_io_handle(
 	libcerror_error_free(
 	 &error );
 
+#if defined( HAVE_MSIECF_TEST_MEMORY )
+
+	/* Test libmsiecf_cache_directory_table_read_file_io_handle with malloc failing
+	 */
+	msiecf_test_malloc_attempts_before_fail = 0;
+
+	result = libmsiecf_cache_directory_table_read_file_io_handle(
+	          cache_directory_table,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	if( msiecf_test_malloc_attempts_before_fail != -1 )
+	{
+		msiecf_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		MSIECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		MSIECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Test libmsiecf_cache_directory_table_read_file_io_handle with memcpy failing
+	 */
+	msiecf_test_memcpy_attempts_before_fail = 0;
+
+	result = libmsiecf_cache_directory_table_read_file_io_handle(
+	          cache_directory_table,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	if( msiecf_test_memcpy_attempts_before_fail != -1 )
+	{
+		msiecf_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		MSIECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		MSIECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_MSIECF_TEST_MEMORY ) */
+
 	/* Clean up file IO handle
 	 */
+	result = msiecf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test header data too small
+	 */
+	result = msiecf_test_open_file_io_handle(
+	          &file_io_handle,
+	          msiecf_test_cache_directory_table_data1,
+	          2,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libmsiecf_cache_directory_table_read_file_io_handle(
+	          cache_directory_table,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	result = msiecf_test_close_file_io_handle(
 	          &file_io_handle,
 	          &error );
@@ -740,6 +852,176 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libmsiecf_cache_directory_table_get_directory_name_by_index function
+ * Returns 1 if successful or 0 if not
+ */
+int msiecf_test_cache_directory_table_get_directory_name_by_index(
+     libmsiecf_cache_directory_table_t *cache_directory_table )
+{
+	char string[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          0,
+	          string,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          NULL,
+	          0,
+	          string,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          -1,
+	          string,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          99,
+	          string,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          0,
+	          NULL,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          0,
+	          string,
+	          8,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_MSIECF_TEST_MEMORY )
+
+	/* Test libmsiecf_cache_directory_table_get_directory_name_by_index with memcpy failing
+	 */
+	msiecf_test_memcpy_attempts_before_fail = 0;
+
+	result = libmsiecf_cache_directory_table_get_directory_name_by_index(
+	          cache_directory_table,
+	          0,
+	          string,
+	          16,
+	          &error );
+
+	if( msiecf_test_memcpy_attempts_before_fail != -1 )
+	{
+		msiecf_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		MSIECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		MSIECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_MSIECF_TEST_MEMORY ) */
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
 
 /* The main program
@@ -824,7 +1106,10 @@ int main(
 	 msiecf_test_cache_directory_table_get_number_of_cache_directories,
 	 cache_directory_table );
 
-	/* TODO: add tests for libmsiecf_cache_directory_table_get_directory_name_by_index */
+	MSIECF_TEST_RUN_WITH_ARGS(
+	 "libmsiecf_cache_directory_table_get_directory_name_by_index",
+	 msiecf_test_cache_directory_table_get_directory_name_by_index,
+	 cache_directory_table );
 
 	/* Clean up
 	 */

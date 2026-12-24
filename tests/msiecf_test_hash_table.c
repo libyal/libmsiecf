@@ -36,8 +36,8 @@
 #include "msiecf_test_memory.h"
 #include "msiecf_test_unused.h"
 
-#include "../libmsiecf/libmsiecf_hash_table.h"
 #include "../libmsiecf/libmsiecf_definitions.h"
+#include "../libmsiecf/libmsiecf_hash_table.h"
 
 uint8_t msiecf_test_hash_table_data1[ 4096 ] = {
 	0x48, 0x41, 0x53, 0x48, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -545,6 +545,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
+#endif
 }
 

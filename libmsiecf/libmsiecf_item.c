@@ -24,8 +24,8 @@
 #include <types.h>
 
 #include "libmsiecf_definitions.h"
-#include "libmsiecf_item.h"
 #include "libmsiecf_io_handle.h"
+#include "libmsiecf_item.h"
 #include "libmsiecf_leak_values.h"
 #include "libmsiecf_libcerror.h"
 #include "libmsiecf_libcthreads.h"

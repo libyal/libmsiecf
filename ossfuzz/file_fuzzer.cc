@@ -54,14 +54,13 @@ int libmsiecf_file_open_file_io_handle(
 /* Returns one of the codepages supported by libmsiecf_file_set_ascii_codepage
  * based on the first byte of the provided input
  */
-int
-fuzzing_supported_codepage(
+int fuzzing_supported_codepage(
      const uint8_t *data,
      size_t size )
 {
 	/* The values accepted by libmsiecf_file_set_ascii_codepage
 	 */
-	int codepages[15] = {
+	int codepages[ 15 ] = {
 		LIBMSIECF_CODEPAGE_ASCII,
 		LIBMSIECF_CODEPAGE_WINDOWS_874,
 		LIBMSIECF_CODEPAGE_WINDOWS_932,
@@ -80,17 +79,17 @@ fuzzing_supported_codepage(
 
 	if( size == 0 )
 	{
-		return( codepages[0] );
+		return( codepages[ 0 ] );
 	}
-	return( codepages[data[0] % 15] );
+	return( codepages[ data[ 0 ] % 15 ] );
 }
 
 int LLVMFuzzerTestOneInput(
      const uint8_t *data,
      size_t size )
 {
-	char cache_directory_name[16]    = {};
-	char error_string[1024]          = {};
+	char cache_directory_name[ 16 ]  = {};
+	char error_string[ 1024 ]        = {};
 	libbfio_handle_t *file_io_handle = NULL;
 	libmsiecf_file_t *file           = NULL;
 	libmsiecf_item_t *item           = NULL;

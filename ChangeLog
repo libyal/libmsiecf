@@ -244,7 +244,7 @@ In progress:
 * updated include/types.h
 * added libcstring
 * updated common, liberror, libnotify, libsystem, libuna, libbfio,
-  libfdatetime 
+  libfdatetime
 * updated array type
 
 20100319

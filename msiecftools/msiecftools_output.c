@@ -128,10 +128,10 @@ void msiecftools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBMSIECF_VERSION_STRING );
 }
 
@@ -149,10 +149,10 @@ void msiecftools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libmsiecf %s",
-         program,
+	 program,
 	 LIBMSIECF_VERSION_STRING,
 	 LIBMSIECF_VERSION_STRING );
 
@@ -171,7 +171,7 @@ void msiecftools_output_version_detailed_fprint(
 	 ", libfdatetime %s",
 	 LIBFDATETIME_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

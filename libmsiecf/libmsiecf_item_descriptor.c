@@ -84,7 +84,12 @@ int libmsiecf_item_descriptor_initialize(
 		 "%s: unable to clear item descriptor.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *item_descriptor );
+
+		*item_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

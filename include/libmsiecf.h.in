@@ -22,8 +22,8 @@
 #if !defined( _LIBMSIECF_H )
 #define _LIBMSIECF_H
 
-#include <libmsiecf/definitions.h>
 #include <libmsiecf/codepage.h>
+#include <libmsiecf/definitions.h>
 #include <libmsiecf/error.h>
 #include <libmsiecf/extern.h>
 #include <libmsiecf/features.h>

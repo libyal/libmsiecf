@@ -39,7 +39,8 @@
 
 PyMethodDef pymsiecf_url_object_methods[] = {
 
-	/* Functions to access the URL values */
+	/* Functions to access the URL values
+	 */
 
 	{ "get_type",
 	  (PyCFunction) pymsiecf_url_get_type,
@@ -815,7 +816,7 @@ PyObject *pymsiecf_url_get_last_checked_time(
 {
 	libcerror_error_t *error   = NULL;
 	PyObject *date_time_object = NULL;
-	static char *function      = "pymsiecf_item_get_last_checked_time";
+	static char *function      = "pymsiecf_url_get_last_checked_time";
 	uint32_t fat_date_time     = 0;
 	int result                 = 0;
 
@@ -1144,10 +1145,10 @@ PyObject *pymsiecf_url_get_location(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libmsiecf_url_get_utf8_location(
-		  pymsiecf_item->item,
-		  location,
-		  location_size,
-		  &error );
+	          pymsiecf_item->item,
+	          location,
+	          location_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -1169,9 +1170,9 @@ PyObject *pymsiecf_url_get_location(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) location,
-			 (Py_ssize_t) location_size - 1,
-			 NULL );
+	                 (char *) location,
+	                 (Py_ssize_t) location_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 location );
@@ -1257,10 +1258,10 @@ PyObject *pymsiecf_url_get_filename(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libmsiecf_url_get_utf8_filename(
-		  pymsiecf_item->item,
-		  filename,
-		  filename_size,
-		  &error );
+	          pymsiecf_item->item,
+	          filename,
+	          filename_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -1282,9 +1283,9 @@ PyObject *pymsiecf_url_get_filename(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) filename,
-			 (Py_ssize_t) filename_size - 1,
-			 NULL );
+	                 (char *) filename,
+	                 (Py_ssize_t) filename_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 filename );
@@ -1370,10 +1371,10 @@ PyObject *pymsiecf_url_get_data(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libmsiecf_url_get_data(
-		  pymsiecf_item->item,
-		  data,
-		  data_size,
-		  &error );
+	          pymsiecf_item->item,
+	          data,
+	          data_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -1392,12 +1393,12 @@ PyObject *pymsiecf_url_get_data(
 	}
 #if PY_MAJOR_VERSION >= 3
 	string_object = PyBytes_FromStringAndSize(
-			 (char *) data,
-			 (Py_ssize_t) data_size );
+	                 (char *) data,
+	                 (Py_ssize_t) data_size );
 #else
 	string_object = PyString_FromStringAndSize(
-			 (char *) data,
-			 (Py_ssize_t) data_size );
+	                 (char *) data,
+	                 (Py_ssize_t) data_size );
 #endif
 	PyMem_Free(
 	 data );

@@ -30,11 +30,11 @@
 #include "libmsiecf_codepage.h"
 #include "libmsiecf_debug.h"
 #include "libmsiecf_definitions.h"
+#include "libmsiecf_file.h"
 #include "libmsiecf_file_header.h"
 #include "libmsiecf_io_handle.h"
 #include "libmsiecf_item.h"
 #include "libmsiecf_item_descriptor.h"
-#include "libmsiecf_file.h"
 #include "libmsiecf_libbfio.h"
 #include "libmsiecf_libcdata.h"
 #include "libmsiecf_libcerror.h"
@@ -370,12 +370,12 @@ int libmsiecf_file_open(
 	     filename_length + 1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set filename in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set filename in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -523,12 +523,12 @@ int libmsiecf_file_open_wide(
 	     1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set track offsets read in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set track offsets read in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -542,12 +542,12 @@ int libmsiecf_file_open_wide(
 	     filename_length + 1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set filename in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set filename in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -561,9 +561,8 @@ int libmsiecf_file_open_wide(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_IO,
 		 LIBCERROR_IO_ERROR_OPEN_FAILED,
-		 "%s: unable to open file: %ls.",
-		 function,
-		 filename );
+		 "%s: unable to open file.",
+		 function );
 
 		goto on_error;
 	}
@@ -782,7 +781,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 	}
 	return( -1 );
 }
@@ -2069,7 +2068,7 @@ int libmsiecf_file_get_item_by_index(
 	libmsiecf_internal_file_t *internal_file     = NULL;
 	libmsiecf_item_descriptor_t *item_descriptor = NULL;
 	static char *function                        = "libmsiecf_file_get_item_by_index";
-	int result                               = 1;
+	int result                                   = 1;
 
 	if( file == NULL )
 	{
@@ -2161,7 +2160,8 @@ int libmsiecf_file_get_item_by_index(
 
 		result = -1;
 	}
-/* TODO make more error tollerant for corrupt items */
+	/* TODO make more error tolerant for corrupt items
+	 */
 	else if( libmsiecf_internal_item_read_values(
 	          (libmsiecf_internal_item_t *) *item,
 	          internal_file->io_handle,
@@ -2285,7 +2285,7 @@ int libmsiecf_file_get_recovered_item_by_index(
 	libmsiecf_internal_file_t *internal_file     = NULL;
 	libmsiecf_item_descriptor_t *item_descriptor = NULL;
 	static char *function                        = "libmsiecf_file_get_recovered_item_by_index";
-	int result                               = 1;
+	int result                                   = 1;
 
 	if( file == NULL )
 	{
@@ -2377,7 +2377,8 @@ int libmsiecf_file_get_recovered_item_by_index(
 
 		result = -1;
 	}
-/* TODO make more error tollerant for corrupt items */
+	/* TODO make more error tolerant for corrupt items
+	 */
 	else if( libmsiecf_internal_item_read_values(
 	          (libmsiecf_internal_item_t *) *recovered_item,
 	          internal_file->io_handle,

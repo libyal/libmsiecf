@@ -52,16 +52,19 @@
 enum LIBMSIECF_ACCESS_FLAGS
 {
 	LIBMSIECF_ACCESS_FLAG_READ			= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBMSIECF_ACCESS_FLAG_WRITE			= 0x02
 };
 
 /* The file access macros
  */
 #define LIBMSIECF_OPEN_READ				( LIBMSIECF_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBMSIECF_OPEN_WRITE				( LIBMSIECF_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBMSIECF_OPEN_READ_WRITE			( LIBMSIECF_ACCESS_FLAG_READ | LIBMSIECF_ACCESS_FLAG_WRITE )
 
 /* The item type definitions
@@ -122,7 +125,7 @@ enum LIBMSIECF_CACHE_ENTRY_FLAGS
 	LIBMSIECF_CACHE_ENTRY_FLAG_OCX			= 0x00020000,
 
 	LIBMSIECF_CACHE_ENTRY_FLAG_COOKIE		= 0x00100000,
-	LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY		= 0x00200000,
+	LIBMSIECF_CACHE_ENTRY_FLAG_URLHISTORY		= 0x00200000
 };
 
 #define LIBMSIECF_DEFAULT_BLOCK_SIZE			128

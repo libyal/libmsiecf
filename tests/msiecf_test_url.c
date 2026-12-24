@@ -2187,17 +2187,22 @@ int msiecf_test_url_no_location(
 
 	/* Initialize test
 	 */
-	memory_copy(
-	 record,
-	 msiecf_test_url_data1,
-	 512 );
-
+	if( memory_copy(
+	     record,
+	     msiecf_test_url_data1,
+	     512 ) == NULL )
+	{
+		goto on_error;
+	}
 	/* Zero the location offset so the URL record has no location
 	 */
-	memory_set(
-	 &( record[ 52 ] ),
-	 0,
-	 4 );
+	if( memory_set(
+	     &( record[ 52 ] ),
+	     0,
+	     4 ) == NULL )
+	{
+		goto on_error;
+	}
 
 	result = libmsiecf_io_handle_initialize(
 	          &io_handle,
@@ -2499,17 +2504,22 @@ int msiecf_test_url_no_filename(
 
 	/* Initialize test
 	 */
-	memory_copy(
-	 record,
-	 msiecf_test_url_data1,
-	 512 );
-
+	if( memory_copy(
+	     record,
+	     msiecf_test_url_data1,
+	     512 ) == NULL )
+	{
+		goto on_error;
+	}
 	/* Zero the filename offset so the URL record has no filename
 	 */
-	memory_set(
-	 &( record[ 60 ] ),
-	 0,
-	 4 );
+	if( memory_set(
+	     &( record[ 60 ] ),
+	     0,
+	     4 ) == NULL )
+	{
+		goto on_error;
+	}
 
 	result = libmsiecf_io_handle_initialize(
 	          &io_handle,
@@ -2809,17 +2819,22 @@ int msiecf_test_url_no_data(
 
 	/* Initialize test
 	 */
-	memory_copy(
-	 record,
-	 msiecf_test_url_data1,
-	 512 );
-
+	if( memory_copy(
+	     record,
+	     msiecf_test_url_data1,
+	     512 ) == NULL )
+	{
+		goto on_error;
+	}
 	/* Zero the data offset and size so the URL record has no data
 	 */
-	memory_set(
-	 &( record[ 68 ] ),
-	 0,
-	 8 );
+	if( memory_set(
+	     &( record[ 68 ] ),
+	     0,
+	     8 ) == NULL )
+	{
+		goto on_error;
+	}
 
 	result = libmsiecf_io_handle_initialize(
 	          &io_handle,
@@ -3194,17 +3209,22 @@ int msiecf_test_url_type_detection(
 		 "error",
 		 error );
 
-		memory_copy(
-		 record,
-		 msiecf_test_url_data1,
-		 512 );
-
+		if( memory_copy(
+		     record,
+		     msiecf_test_url_data1,
+		     512 ) == NULL )
+		{
+			goto on_error;
+		}
 		/* Replace the location with the prefixed variant
 		 */
-		memory_set(
-		 &( record[ 104 ] ),
-		 0,
-		 142 );
+		if( memory_set(
+		     &( record[ 104 ] ),
+		     0,
+		     142 ) == NULL )
+		{
+			goto on_error;
+		}
 
 		location_length = narrow_string_length(
 		                   locations[ location_index ] );

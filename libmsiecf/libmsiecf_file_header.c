@@ -89,7 +89,12 @@ int libmsiecf_file_header_initialize(
 		 "%s: unable to clear file header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *file_header );
+
+		*file_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

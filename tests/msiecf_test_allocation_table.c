@@ -117,6 +117,28 @@ int msiecf_test_allocation_table_read_file_io_handle(
 	 "error",
 	 error );
 
+	/* Test regular cases with alternating allocated/unallocated blocks
+	 */
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          32768,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          0,
+	          0,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	result = libmsiecf_allocation_table_read_file_io_handle(
@@ -188,6 +210,183 @@ int msiecf_test_allocation_table_read_file_io_handle(
 	libcerror_error_free(
 	 &error );
 
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          (size64_t) INT32_MAX + 1,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          32768,
+	          -1,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          32768,
+	          65536,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          32768,
+	          0x4000,
+	          0,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0x4000,
+	          32768,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test short read
+	 */
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          8,
+	          32768,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	MSIECF_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_MSIECF_TEST_MEMORY )
+
+	/* Test libmsiecf_allocation_table_read_file_io_handle with malloc failing
+	 */
+	msiecf_test_malloc_attempts_before_fail = 0;
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          32768,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          58,
+	          &error );
+
+	if( msiecf_test_malloc_attempts_before_fail != -1 )
+	{
+		msiecf_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		MSIECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		MSIECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_MSIECF_TEST_MEMORY ) */
+
 	/* Clean up file IO handle
 	 */
 	result = msiecf_test_close_file_io_handle(
@@ -202,6 +401,52 @@ int msiecf_test_allocation_table_read_file_io_handle(
 	MSIECF_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test alternating unallocated/allocated blocks and offset >= file_size break
+	 */
+	msiecf_test_allocation_table_data1[ 0 ] = 0x55;
+
+	result = msiecf_test_open_file_io_handle(
+	          &file_io_handle,
+	          msiecf_test_allocation_table_data1,
+	          16,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libmsiecf_allocation_table_read_file_io_handle(
+	          allocation_table,
+	          file_io_handle,
+	          0,
+	          0x4200,
+	          0x4000,
+	          LIBMSIECF_DEFAULT_BLOCK_SIZE,
+	          128,
+	          4,
+	          &error );
+
+	msiecf_test_allocation_table_data1[ 0 ] = 0xff;
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	MSIECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = msiecf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	MSIECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
 
 	/* Clean up
 	 */
@@ -279,6 +524,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBMSIECF_DLL_IMPORT ) */
+#endif
 }
 

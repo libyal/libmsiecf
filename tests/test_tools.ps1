@@ -1,6 +1,6 @@
 # Tests tools functions and types.
 
-$ToolsTests = "info_handle output signal"
+$ToolsTests = "export_handle getopt info_handle log_handle output signal"
 $OptionSets = "" -split " "
 
 . .\test_functions.ps1

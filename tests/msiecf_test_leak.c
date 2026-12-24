@@ -1021,17 +1021,22 @@ int msiecf_test_leak_no_filename(
 	 "error",
 	 error );
 
-	memory_copy(
-	 record,
-	 msiecf_test_leak_data1,
-	 384 );
-
+	if( memory_copy(
+	     record,
+	     msiecf_test_leak_data1,
+	     384 ) == NULL )
+	{
+		goto on_error;
+	}
 	/* Zero the filename offset so the leak record has no filename
 	 */
-	memory_set(
-	 &( record[ 60 ] ),
-	 0,
-	 4 );
+	if( memory_set(
+	     &( record[ 60 ] ),
+	     0,
+	     4 ) == NULL )
+	{
+		goto on_error;
+	}
 
 	result = libmsiecf_leak_values_read_data(
 	          leak_values,

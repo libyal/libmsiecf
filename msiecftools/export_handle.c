@@ -95,7 +95,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( libmsiecf_file_initialize(
 	     &( ( *export_handle )->input_file ),
@@ -937,18 +942,18 @@ int export_handle_export_item_url(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libfdatetime_filetime_copy_to_utf16_string(
-		  filetime,
-		  (uint16_t *) date_time_string,
-		  48,
-		  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-		  error );
+	          filetime,
+	          (uint16_t *) date_time_string,
+	          48,
+	          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+	          error );
 #else
 	result = libfdatetime_filetime_copy_to_utf8_string(
-		  filetime,
-		  (uint8_t *) date_time_string,
-		  48,
-		  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-		  error );
+	          filetime,
+	          (uint8_t *) date_time_string,
+	          48,
+	          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -998,18 +1003,18 @@ int export_handle_export_item_url(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfdatetime_filetime_copy_to_utf16_string(
-			  filetime,
-			  (uint16_t *) date_time_string,
-			  48,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-			  error );
+		          filetime,
+		          (uint16_t *) date_time_string,
+		          48,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+		          error );
 #else
 		result = libfdatetime_filetime_copy_to_utf8_string(
-			  filetime,
-			  (uint8_t *) date_time_string,
-			  48,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-			  error );
+		          filetime,
+		          (uint8_t *) date_time_string,
+		          48,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1073,18 +1078,18 @@ int export_handle_export_item_url(
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libfdatetime_filetime_copy_to_utf16_string(
-					  filetime,
-					  (uint16_t *) date_time_string,
-					  48,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-					  error );
+				          filetime,
+				          (uint16_t *) date_time_string,
+				          48,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+				          error );
 #else
 				result = libfdatetime_filetime_copy_to_utf8_string(
-					  filetime,
-					  (uint8_t *) date_time_string,
-					  48,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-					  error );
+				          filetime,
+				          (uint8_t *) date_time_string,
+				          48,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -1129,18 +1134,18 @@ int export_handle_export_item_url(
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libfdatetime_fat_date_time_copy_to_utf16_string(
-					  fat_date_time,
-					  (uint16_t *) date_time_string,
-					  48,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-					  error );
+				          fat_date_time,
+				          (uint16_t *) date_time_string,
+				          48,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+				          error );
 #else
 				result = libfdatetime_fat_date_time_copy_to_utf8_string(
-					  fat_date_time,
-					  (uint8_t *) date_time_string,
-					  48,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-					  error );
+				          fat_date_time,
+				          (uint8_t *) date_time_string,
+				          48,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -1192,18 +1197,18 @@ int export_handle_export_item_url(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfdatetime_fat_date_time_copy_to_utf16_string(
-			  fat_date_time,
-			  (uint16_t *) date_time_string,
-			  48,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-			  error );
+		          fat_date_time,
+		          (uint16_t *) date_time_string,
+		          48,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+		          error );
 #else
 		result = libfdatetime_fat_date_time_copy_to_utf8_string(
-			  fat_date_time,
-			  (uint8_t *) date_time_string,
-			  48,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-			  error );
+		          fat_date_time,
+		          (uint8_t *) date_time_string,
+		          48,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1832,9 +1837,9 @@ int export_handle_export_file(
 		 "Exporting items.\n" );
 
 		result = export_handle_export_items(
-			  export_handle,
-			  log_handle,
-			  error );
+		          export_handle,
+		          log_handle,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1855,9 +1860,9 @@ int export_handle_export_file(
 		 "Exporting recovered items.\n" );
 
 		result = export_handle_export_recovered_items(
-			  export_handle,
-			  log_handle,
-			  error );
+		          export_handle,
+		          log_handle,
+		          error );
 
 		if( result == -1 )
 		{

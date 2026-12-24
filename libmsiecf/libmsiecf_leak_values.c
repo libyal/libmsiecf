@@ -27,12 +27,12 @@
 
 #include "libmsiecf_debug.h"
 #include "libmsiecf_definitions.h"
+#include "libmsiecf_leak_values.h"
 #include "libmsiecf_libbfio.h"
 #include "libmsiecf_libcerror.h"
 #include "libmsiecf_libcnotify.h"
 #include "libmsiecf_libfdatetime.h"
 #include "libmsiecf_libfvalue.h"
-#include "libmsiecf_leak_values.h"
 
 #include "msiecf_leak_record.h"
 
@@ -94,7 +94,12 @@ int libmsiecf_leak_values_initialize(
 		 "%s: unable to clear leak values.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *leak_values );
+
+		*leak_values = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -384,7 +389,8 @@ int libmsiecf_leak_values_read_data(
 		}
 		else
 		{
-/* TODO remove need for libfvalue */
+			/* TODO remove need for libfvalue
+			 */
 			if( libfvalue_value_type_initialize(
 			     &( leak_values->filename ),
 			     LIBFVALUE_VALUE_TYPE_STRING_BYTE_STREAM,
@@ -475,7 +481,7 @@ on_error:
 		 &( leak_values->filename ),
 		 NULL );
 	}
-	return( 1 );
+	return( -1 );
 }
 
 /* Reads the leak values from a LEAK record

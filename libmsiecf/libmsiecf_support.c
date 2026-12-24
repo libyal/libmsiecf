@@ -28,8 +28,8 @@
 #include "libmsiecf_definitions.h"
 #include "libmsiecf_io_handle.h"
 #include "libmsiecf_libbfio.h"
-#include "libmsiecf_libclocale.h"
 #include "libmsiecf_libcerror.h"
+#include "libmsiecf_libclocale.h"
 #include "libmsiecf_support.h"
 
 #if !defined( HAVE_LOCAL_LIBMSIECF )
