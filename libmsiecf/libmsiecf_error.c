@@ -77,7 +77,7 @@ int libmsiecf_error_sprint(
  */
 int libmsiecf_error_backtrace_fprint(
      libmsiecf_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 
